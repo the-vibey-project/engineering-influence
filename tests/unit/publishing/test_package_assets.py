@@ -84,3 +84,11 @@ def test_builder_defaults_to_the_bundled_assets(tmp_path: Path) -> None:
     workdir = tex.parent
     assert (workdir / "fine-book.cls").is_file() and (workdir / "fine-book-hardcover.cls").is_file()
     assert (workdir / "fonts" / "EBGaramond-Regular.otf").is_file()
+
+
+def test_a_scene_break_keeps_with_the_paragraph_after_it() -> None:
+    with PackageAssets().directory() as assets:
+        source = (assets / "fine-book.cls").read_text(encoding="utf-8")
+    macro = source.split(r"\newcommand{\scenebreak}", 1)[1].split("\n\n", 1)[0]
+    # The closing penalty of the centred ornament is unbreakable and no page break follows it.
+    assert r"\@endparpenalty\@M" in macro and r"\nopagebreak" in macro
