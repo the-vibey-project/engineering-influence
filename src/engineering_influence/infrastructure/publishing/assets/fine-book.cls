@@ -274,10 +274,13 @@
    \end{minipage}\end{flushright}\vskip 1.2\baselineskip}
 
 % A scene break in fiction (a "---" rule in a novel): a centred ornament with air around it, and the
-% paragraph after it is not indented, as after a heading.
+% paragraph after it is not indented, as after a heading. The ornament keeps with the paragraph that
+% follows it, so a page never ends on the ornament alone: the list environment's closing penalty is
+% made unbreakable, and a page may still break before the ornament.
 \newcommand{\scenebreak}{\par\vskip 0.8\baselineskip
-  \begin{center}\textasteriskcentered\hspace{0.9em}\textasteriskcentered\hspace{0.9em}\textasteriskcentered\end{center}%
-  \vskip 0.2\baselineskip\@afterindentfalse\@afterheading}
+  {\@endparpenalty\@M
+   \begin{center}\textasteriskcentered\hspace{0.9em}\textasteriskcentered\hspace{0.9em}\textasteriskcentered\end{center}}%
+  \nopagebreak\vskip 0.2\baselineskip\@afterindentfalse\@afterheading}
 
 % Bibliography and reference lists: hanging indent, smaller type.
 \newenvironment{referencelist}
