@@ -11,10 +11,10 @@ and the listing. A free model on your own computer does the writing, and you rea
 You need a terminal on macOS with [Homebrew](https://brew.sh), or on Linux with `apt-get`.
 
 **1. Install what a book needs.** The first install downloads about 13 GB for the model and several GB for TeX, the
-typesetting tools.
+typesetting tools. The model uses about 13 GB of memory while it runs.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/the-vibey-project/engineering-influence/main/install.sh | sh
 ```
 
 **2. Add your details.** Open `~/.config/engineering-influence/author.toml` and replace every value with your own.
@@ -78,7 +78,8 @@ Choose with `--kind`:
   and a release package.
 
 A non-fiction book or a novel also becomes an audiobook when the narrator is installed. The installer does not add the
-narrator, so [set it up once](https://github.com/the-vibey-project/engineering-influence/blob/main/docs/AUDIOBOOKS.md#set-it-up-once) or pass `--no-audiobook`.
+narrator. Without it, you still get the book, and the run says what to install. You can
+[set it up once](https://github.com/the-vibey-project/engineering-influence/blob/main/docs/AUDIOBOOKS.md#set-it-up-once) or pass `--no-audiobook`.
 
 ## What a finished book contains
 
@@ -216,7 +217,7 @@ Read these before you depend on it.
 
 **The stack**
 
-- **Delivery is at least once**, so a crash can run a stage again.
+- **A stack worker that crashes can run a stage again,** because the stack delivers each job at least once.
 - **Events go to any receivers you configure** ([Webhooks](https://github.com/the-vibey-project/engineering-influence/blob/main/docs/WEBHOOKS.md)). A run that fails sends
   `pipeline.failed`.
 - **The example stack writes placeholder text.** Its compose file sets `EI_STAGE_EXECUTOR=deterministic` until you point

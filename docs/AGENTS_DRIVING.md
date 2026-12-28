@@ -6,7 +6,7 @@ starts the run in the background, reads the exit code, and comes back to you bef
 Use the MCP server only when a stack is already running.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence/main/install.sh | sh -s -- --with-claude-skill
+curl -fsSL https://raw.githubusercontent.com/the-vibey-project/engineering-influence/main/install.sh | sh -s -- --with-claude-skill
 ```
 
 Then, in Claude Code:
@@ -56,7 +56,7 @@ To add it by hand:
 ```bash
 mkdir -p ~/.claude/skills/engineering-influence
 curl -fsSL -o ~/.claude/skills/engineering-influence/SKILL.md \
-  https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence/main/examples/claude-code/engineering-influence/SKILL.md
+  https://raw.githubusercontent.com/the-vibey-project/engineering-influence/main/examples/claude-code/engineering-influence/SKILL.md
 ```
 
 It teaches the agent the five steps below and four rules: never invent an author profile, never approve spend

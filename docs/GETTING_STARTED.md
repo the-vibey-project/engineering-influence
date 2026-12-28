@@ -5,7 +5,7 @@ check tells you every gap with its fix, and the book is written by a free model 
 stack (an API, a queue and a worker) is a separate, optional step at the end.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/the-vibey-project/engineering-influence/main/install.sh | sh
 ei doctor --ready
 ei book create --kind nonfiction "how to keep herbs alive indoors" --budget-usd 5 \
   --out ./my-book --profile ~/.config/engineering-influence/author.toml
@@ -42,13 +42,13 @@ ei book create --kind nonfiction "how to keep herbs alive indoors" --budget-usd 
 You need macOS with [Homebrew](https://brew.sh), or Linux with `apt-get`. See what it will do first:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence/main/install.sh | sh -s -- --dry-run
+curl -fsSL https://raw.githubusercontent.com/the-vibey-project/engineering-influence/main/install.sh | sh -s -- --dry-run
 ```
 
 Then run it:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/the-vibey-project/engineering-influence/main/install.sh | sh
 ```
 
 | Step | What it installs | Size | Skip with |

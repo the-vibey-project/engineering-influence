@@ -14,8 +14,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "install.sh"
 REAL = ("sh", "cat", "mkdir", "tr", "od", "chmod", "cp", "basename", "dirname")
-GIT = "git+https://github.com/adammatthewsteinberger/engineering-influence"
-RAW = "https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence"
+GIT = "git+https://github.com/the-vibey-project/engineering-influence"
+RAW = "https://raw.githubusercontent.com/the-vibey-project/engineering-influence"
 
 # One stand-in serves every tool: it records the call, then behaves as the FAKE_* variables say.
 STAND_IN = """#!/bin/sh
