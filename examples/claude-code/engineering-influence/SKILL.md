@@ -17,7 +17,7 @@ ei doctor --ready
 Exit 0 means ready. Otherwise each `FAIL` line says what is missing and what to do. Do not start a run
 while a check fails: a run that lacks a TeX tool writes every chapter and then fails at the last stage.
 If `ei` is not installed, tell the user the one command and let them run it:
-`curl -fsSL https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence/main/install.sh | sh`
+`curl -fsSL https://raw.githubusercontent.com/the-vibey-project/engineering-influence/main/install.sh | sh`
 
 ## 2. Ask the user for what only they can give
 

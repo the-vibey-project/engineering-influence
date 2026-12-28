@@ -1,37 +1,65 @@
 # engineering-influence Helm chart
 
-The chart runs the API and the worker, plus the optional services they use. Each dependency is either in the chart or
-provided from outside it, and every choice is one value. The defaults deploy nothing extra and expect a Secret you
-create, `existingSecret`, that holds the app's settings; list any key of it beyond the chart's own (a model key, a
-search key) in `extraSecretKeys`, or it never reaches a pod. See `docs/DEPLOYMENT.md` for the full install.
+This chart runs the API and the worker on Kubernetes, plus the optional services they use. You choose whether each
+service comes from the chart or from outside it, and every choice is one value.
 
-## Components and how to swap each
+The defaults deploy nothing extra. They expect a Secret you create, named in `existingSecret`, that holds the app's
+settings. If you add a key of your own to it, such as a model key or a search key, list it in `extraSecretKeys`, or it
+never reaches a pod. The full install is in `docs/DEPLOYMENT.md`.
 
-| Need | In the chart | Swap for an external one |
+## Turn on a service from the chart
+
+| Need | Value | What it deploys |
 |---|---|---|
-| Database (`EI_DATABASE_URL`) | `postgres.enabled` deploys a single Postgres | Leave `postgres.enabled: false`, and put the external URL in the Secret. Any PostgreSQL 14+ works, including a CloudNativePG cluster you run yourself. |
-| Queue (`EI_RABBITMQ_URL`) | `rabbitmq.enabled` deploys RabbitMQ | Leave it off, and put the external AMQP URL in the Secret. KEDA scales the worker on that queue. |
-| Secrets | `openbao.enabled` with `devMode: true` deploys a single in-memory OpenBao for a local cluster only | `openbao.devMode: false` and `openbao.server` set to your OpenBao. The External Secrets Operator copies the keys in `openbao.keys` into `existingSecret`. Without `openbao.enabled`, you create the Secret yourself. |
-| Object store (artifacts) | `seaweedfs.enabled` deploys SeaweedFS with its S3 API, and `artifactStore.kind: s3` points the app at it | Set `artifactStore.endpointUrl` and `artifactStore.bucket` for any S3-compatible store, and its credentials in the Secret. |
-| Logs | `logs.enabled` deploys Loki and Grafana Alloy | Leave it off, and ship the JSON logs to your own system. |
-| Metrics and dashboards | `observability.enabled` deploys Prometheus and Grafana | Leave it off, and scrape `/metrics` on the API with your own Prometheus. |
-| Traces | `tracing.enabled` deploys Tempo and sets `EI_OTLP_ENDPOINT` | Leave it off, and set `EI_OTLP_ENDPOINT` in the config to your OTLP receiver. |
-| Ingress and TLS | `ingress.enabled` routes the host to the API. Plain HTTP unless `ingress.tls` is true with a certificate in `ingress.tlsSecretName`. | Leave it off, and route to the `ei-…-api` Service with your own ingress or gateway. Never serve the API over plain HTTP on a public address. |
-| Autoscaling | `autoscaling.api` (HorizontalPodAutoscaler) and `autoscaling.keda` (KEDA for the worker) | Leave them off and set replica counts. |
+| Database | `postgres.enabled` | A single Postgres |
+| Queue | `rabbitmq.enabled` | RabbitMQ |
+| Secrets, on a local cluster only | `openbao.enabled` with `devMode: true` | A single in-memory OpenBao |
+| Object store for artifacts | `seaweedfs.enabled` | SeaweedFS with its S3 API |
+| Logs | `logs.enabled` | Loki and Grafana Alloy |
+| Metrics and dashboards | `observability.enabled` | Prometheus and Grafana |
+| Traces | `tracing.enabled` | Tempo, and sets `EI_OTLP_ENDPOINT` |
+| Ingress | `ingress.enabled` | A route from the host to the API |
+| API autoscaling | `autoscaling.api` | A HorizontalPodAutoscaler |
+| Worker autoscaling | `autoscaling.keda` | KEDA scaling on the queue |
 
-Each external service is one URL or one set of keys, so swapping it does not change the application. Anything the chart
-creates that you bring from outside is a Secret or a value, never a code change.
+To use the object store, also set `artifactStore.kind: s3`, which points the app at it.
+
+## Use your own service instead
+
+Leave the chart's value off, except for OpenBao, then:
+
+- **Database:** put the external URL in the Secret as `EI_DATABASE_URL`. Any PostgreSQL 14+ works, including a
+  CloudNativePG cluster you run yourself.
+- **Queue:** put the external AMQP URL in the Secret as `EI_RABBITMQ_URL`. KEDA scales the worker on that queue.
+- **Secrets:** create the Secret yourself. To use your own OpenBao, turn `openbao.enabled` on and set
+  `openbao.devMode: false`, `openbao.auth: kubernetes` and `openbao.server`. The External Secrets Operator then copies the
+  keys in `openbao.keys` into `existingSecret`.
+- **Object store:** set `artifactStore.endpointUrl` and `artifactStore.bucket` for any S3-compatible store. Put its
+  credentials in the Secret.
+- **Logs:** ship the JSON logs to your own system.
+- **Metrics:** scrape `/metrics` on the API with your own Prometheus.
+- **Traces:** set `EI_OTLP_ENDPOINT` in the config to your OTLP receiver.
+- **Ingress:** route to the `ei-…-api` Service with your own ingress or gateway.
+- **Autoscaling:** set replica counts.
+
+Each external service is one URL or one set of keys, so swapping it never needs a code change.
+
+> [!WARNING]
+> Never serve the API over plain HTTP on a public address. The chart's ingress uses plain HTTP unless `ingress.tls` is
+> true with a certificate in `ingress.tlsSecretName`.
 
 ## Policies that are off by default
 
-- `networkPolicy.enabled` restricts the API to the namespaces in `networkPolicy.apiIngressFrom` and the worker to none,
-  with DNS and the entries in `networkPolicy.egress` allowed. Turn it on only with the egress your database, queue,
-  secrets and object store need, or the app cannot start.
-- `podDisruptionBudget.enabled` allows one API or worker pod down at a time.
+- **`networkPolicy.enabled`** lets only the namespaces in `networkPolicy.apiIngressFrom` reach the API, and none reach the
+  worker. It allows DNS and the entries in `networkPolicy.egress` out. Turn it on only with the egress your database,
+  queue, secrets and object store need, or the app cannot start.
+- **`podDisruptionBudget.enabled`** allows one API or worker pod down at a time.
 
-## Pre-install and pre-upgrade hooks
+## When the database migration runs
 
-With `secretsAsPreSync: true`, the SecretStore and ExternalSecret are hooks at weight -10, and the migration Job is a
-hook at -5 whenever `postgres.enabled` is false. Argo CD runs both as PreSync, so the migration starts after
-`existingSecret` exists. With `postgres.enabled` true, the migration is a post-install hook instead, because the database
-is created in the same install.
+The migration must run after its Secret and its database exist, so its timing depends on two values:
+
+- **`postgres.enabled: false`:** the migration Job is a pre-install and pre-upgrade hook at weight -5.
+- **`postgres.enabled: true`:** it is a post-install and post-upgrade hook instead, because the same install creates the database.
+- **`secretsAsPreSync: true`:** the SecretStore and ExternalSecret become hooks at weight -10. Argo CD runs them and the
+  migration as PreSync, so the migration starts after `existingSecret` exists.

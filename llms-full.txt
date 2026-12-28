@@ -9,7 +9,7 @@ pages are indexed in llms.txt.
 
 ## Install
 
-    curl -fsSL https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence/main/install.sh | sh
+    curl -fsSL https://raw.githubusercontent.com/the-vibey-project/engineering-influence/main/install.sh | sh
 
 macOS with Homebrew, or Linux with apt-get. It downloads about 13 GB for the model and several GB for TeX, so
 let the user run it. `--dry-run` prints every command and changes nothing. Other options: `--skip-model`,

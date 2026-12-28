@@ -3,7 +3,7 @@
 #
 # Installs everything `ei book create` needs to write a book on this machine, then checks it.
 #
-#   curl -fsSL https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/the-vibey-project/engineering-influence/main/install.sh | sh
 #
 # With options (the script is on standard input, so they go after `sh -s --`):
 #
@@ -30,7 +30,7 @@
 # second run changes nothing that is already in place.
 set -eu
 
-REPOSITORY="adammatthewsteinberger/engineering-influence"
+REPOSITORY="the-vibey-project/engineering-influence"
 MODEL="gpt-oss:20b"
 CONTEXT=32768
 VERSION="main"
