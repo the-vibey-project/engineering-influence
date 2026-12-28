@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.0.5
+
+- Security: the slim image no longer ships pip and its outdated `setuptools` listing. The cleanup named the Python 3.13 folder, so it removed nothing after the base image moved to 3.14; it now asks Python where its library is. `pypdf` moves to 7.4.2, which fixes CVE-2026-150312.
+
 ## 1.0.4
 
 - A scene break in a print novel now keeps with the paragraph after it, so the `* * *` ornament can no longer be left alone at the bottom of a page.
