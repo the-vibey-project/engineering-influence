@@ -11,7 +11,7 @@ and keep their own licences:
 The licence text and copyright notice of each package are in /usr/share/doc/<package>/copyright. The source of
 each package, with Debian's patches, is available from Debian: run `apt-get source <package>` against a Debian
 suite's deb-src line, or find the exact version `dpkg -l <package>` prints at https://snapshot.debian.org. The
-image is built from the python:3.13-slim base, which is Debian. Every package the programs depend on has a
+image is built from the python:3.14-slim base, which is Debian. Every package the programs depend on has a
 copyright file in /usr/share/doc too.
 
 engineering-influence itself is MIT-licensed (LICENSE). This notice is information, not legal advice.
