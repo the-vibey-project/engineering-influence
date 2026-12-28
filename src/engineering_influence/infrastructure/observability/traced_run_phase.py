@@ -2,7 +2,7 @@
 """Tracing decorator for the phase-execution service."""
 
 from opentelemetry import trace
-from vibey_bootstrap.tracing.decorators import traced_async
+from vibey.infrastructure.bootstrap.services.decorators import Decorators
 
 from engineering_influence.models.artifact import Artifact
 from engineering_influence.models.gate import Gate
@@ -17,7 +17,7 @@ class TracedRunPhase(RunPhaseInterface):
         """Wrap the phase so that each run is timed and its errors recorded."""
         self._inner = inner
 
-    @traced_async(
+    @Decorators.traced_async(
         operation="service.run_phase",
         sensitive_args=("phase_run", "artifact_type", "gate", "context"),
     )

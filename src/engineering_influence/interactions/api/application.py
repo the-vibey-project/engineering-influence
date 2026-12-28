@@ -142,7 +142,7 @@ class ApiApplication(ApiApplicationInterface):
 
     def _add_observability(self, app: Any, observability: ApiObservability) -> None:
         from fastapi import Depends
-        from vibey_bootstrap.fastapi_middleware import install_middleware
+        from vibey.infrastructure.bootstrap.services.fastapi_middleware import FastapiMiddleware
 
         from engineering_influence.interactions.api.request_context_middleware import (
             RequestContextMiddleware,
@@ -158,7 +158,7 @@ class ApiApplication(ApiApplicationInterface):
             dependencies=[Depends(self._metrics_guard)],
         )
         # Added last, so it is outermost and the id is active for the timing log too.
-        install_middleware(app, alert_subject_prefix="engineering-influence: ")
+        FastapiMiddleware.install_middleware(app, alert_subject_prefix="engineering-influence: ")
         app.add_middleware(
             RequestContextMiddleware,
             correlation=observability.correlation,

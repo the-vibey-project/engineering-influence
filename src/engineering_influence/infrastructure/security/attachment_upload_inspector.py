@@ -4,9 +4,9 @@
 import io
 import zipfile
 
-from vibey_bootstrap.exceptions import ZipBombError
-from vibey_bootstrap.ingress.classifier import AttachmentClassifier
-from vibey_bootstrap.ingress.zip_safety import enforce_zip_safety_limits
+from vibey.infrastructure.bootstrap.models.zip_bomb_error import ZipBombError
+from vibey.infrastructure.bootstrap.services.attachment_classifier import AttachmentClassifier
+from vibey.infrastructure.bootstrap.services.zip_safety import ZipSafety
 
 from engineering_influence.contracts.security_verdict import SecurityVerdict
 from engineering_influence.interfaces.upload_inspector_interface import UploadInspectorInterface
@@ -43,7 +43,7 @@ class AttachmentUploadInspector(UploadInspectorInterface):
     def _inspect_archive(self, filename: str, content: bytes) -> SecurityVerdict:
         try:
             with zipfile.ZipFile(io.BytesIO(content)) as archive:
-                enforce_zip_safety_limits(
+                ZipSafety.enforce_zip_safety_limits(
                     archive,
                     filename=filename,
                     max_entries=self._max_entries,

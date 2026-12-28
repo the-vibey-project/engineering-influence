@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 
 
 class ProcessCrashHooksInterface(ABC):
-    """Install vibey_bootstrap's crash hooks exactly once."""
+    """Install vibey's crash hooks exactly once."""
 
     __slots__ = ()
 

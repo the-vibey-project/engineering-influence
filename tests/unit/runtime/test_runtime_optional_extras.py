@@ -91,7 +91,7 @@ def test_serve_without_the_runtime_extra_explains_how_to_install_it() -> None:
         from engineering_influence.runtime.cli_runtime import CliRuntime
         raise SystemExit(CliRuntime().build().run(["serve", "worker"]))
         """,
-        blocked=("vibey_bootstrap", "aio_pika", "sqlmodel", "uvicorn"),
+        blocked=("vibey", "aio_pika", "sqlmodel", "uvicorn"),
     )
 
     assert result.returncode == 1
@@ -106,7 +106,7 @@ def test_db_without_the_runtime_extra_explains_how_to_install_it() -> None:
         from engineering_influence.runtime.cli_runtime import CliRuntime
         raise SystemExit(CliRuntime().build().run(["db", "upgrade"]))
         """,
-        blocked=("vibey_bootstrap", "alembic", "sqlalchemy", "sqlmodel"),
+        blocked=("vibey", "alembic", "sqlalchemy", "sqlmodel"),
     )
 
     assert result.returncode == 1
@@ -121,7 +121,7 @@ def test_run_commands_without_the_runtime_extra_explain_how_to_install_it() -> N
         from engineering_influence.runtime.cli_runtime import CliRuntime
         raise SystemExit(CliRuntime().build().run(["run", "cancel", "run-1"]))
         """,
-        blocked=("vibey_bootstrap", "alembic", "sqlalchemy", "sqlmodel"),
+        blocked=("vibey", "alembic", "sqlalchemy", "sqlmodel"),
     )
 
     assert result.returncode == 1

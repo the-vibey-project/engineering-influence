@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 import pytest
-from vibey_bootstrap.ingress.classifier import ClassificationResult
+from vibey.infrastructure.bootstrap.models.classification_result import ClassificationResult
 
 from engineering_influence.errors.application_error import ApplicationError
 from engineering_influence.infrastructure.security.attachment_upload_inspector import (

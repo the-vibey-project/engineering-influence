@@ -1,7 +1,8 @@
 # Made with ❤️ by [Vibey](https://the-vibey-project.github.io/vibey/), Developed by [Adam Matthew Steinberger](https://vibewithadam.matthewsteinberger.com/) ([@adammatthewsteinberger](https://github.com/adammatthewsteinberger/)).
 """Fail-closed secrets read from the process environment."""
 
-from vibey_bootstrap.failclose import ConfigurationError, require_env
+from vibey.infrastructure.bootstrap.models.configuration_error import ConfigurationError
+from vibey.infrastructure.bootstrap.services.failclose import Failclose
 
 from engineering_influence.errors.application_error import ApplicationError
 from engineering_influence.interfaces.secret_provider_interface import SecretProviderInterface
@@ -13,7 +14,7 @@ class EnvSecretProvider(SecretProviderInterface):
     def require(self, name: str) -> str:
         """Return the secret; never fall back to a default value."""
         try:
-            return require_env(name)
+            return Failclose.require_env(name)
         except ConfigurationError as error:
             raise ApplicationError(
                 code="SECRET_MISSING",

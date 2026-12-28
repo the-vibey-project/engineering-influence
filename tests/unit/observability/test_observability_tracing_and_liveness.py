@@ -9,7 +9,7 @@ from collections.abc import Iterator
 from typing import Any
 
 import pytest
-from vibey_bootstrap.tracing.decorators import traced
+from vibey.infrastructure.bootstrap.services.decorators import Decorators
 
 from engineering_influence.infrastructure.observability.bootstrap_metrics import BootstrapMetrics
 from engineering_influence.infrastructure.observability.process_crash_hooks import (
@@ -110,7 +110,7 @@ def everything_logged(caplog: pytest.LogCaptureFixture) -> str:
 def test_an_unmasked_string_argument_would_be_logged_verbatim(
     debug_log: pytest.LogCaptureFixture,
 ) -> None:
-    @traced(operation="control.unmasked")
+    @Decorators.traced(operation="control.unmasked")
     def leaky(text: str) -> int:
         return len(text)
 

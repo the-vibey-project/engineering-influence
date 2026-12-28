@@ -237,16 +237,16 @@ def test_the_stylesheet_comes_from_the_vibey_package_and_is_empty_when_it_is_not
 ) -> None:
     assert ":root" in SITE.theme_stylesheet()
 
-    monkeypatch.setitem(sys.modules, "vibey_gh", None)
+    monkeypatch.setitem(sys.modules, "vibey", None)
     assert SITE.theme_stylesheet() == ""
 
 
 def test_a_package_without_the_stylesheet_gives_none(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    fake = ModuleType("vibey_gh")
-    fake.__file__ = str(tmp_path / "vibey_gh" / "__init__.py")
-    monkeypatch.setitem(sys.modules, "vibey_gh", fake)
+    fake = ModuleType("vibey")
+    fake.__file__ = str(tmp_path / "vibey" / "__init__.py")
+    monkeypatch.setitem(sys.modules, "vibey", fake)
 
     assert SITE.theme_stylesheet() == ""
 
@@ -255,7 +255,7 @@ def test_the_command_reports_what_it_wrote_and_warns_when_there_is_no_theme(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     repo = small_repo(tmp_path / "repo")
-    monkeypatch.setitem(sys.modules, "vibey_gh", None)
+    monkeypatch.setitem(sys.modules, "vibey", None)
 
     assert SITE.main(["--root", str(repo), "--out", str(tmp_path / "out"), "--branch", "main"]) == 0
 
