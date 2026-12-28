@@ -15,9 +15,7 @@ with sheet music and a release package. This client starts and follows runs on a
 ```python
 from engineering_influence_sdk import EngineeringInfluenceClient
 
-client = EngineeringInfluenceClient(
-    "http://127.0.0.1:8000", api_key="..."
-)
+client = EngineeringInfluenceClient("http://127.0.0.1:8000", api_key="...")
 run = client.create_run(
     {
         "schema_version": 1,

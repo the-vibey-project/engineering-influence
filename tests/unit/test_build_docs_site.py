@@ -214,9 +214,8 @@ def test_the_build_writes_every_page_the_index_the_root_files_and_the_stylesheet
     assert (out / "getting-started.md").read_text() == "# Start\n\n[home](index.md)\n"
     assert (out / "llms.txt").read_text() == "# llms\n" and not (out / "llms-full.txt").exists()
     assert (out / "stylesheets" / "site.css").read_text() == "a { color: red; }\n"
-    assert (
-        "Sitemap: https://the-vibey-project.github.io/engineering-influence/sitemap.xml"
-        in ((out / "robots.txt").read_text())
+    assert "Sitemap: https://the-vibey-project.github.io/engineering-influence/sitemap.xml" in (
+        (out / "robots.txt").read_text()
     )
 
 
