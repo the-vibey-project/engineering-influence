@@ -23,22 +23,23 @@ class Snapshot:
     PROSE = ("description", "summary", "operationId")
 
     @staticmethod
-    def schema(document: Any) -> Any:
+    def schema(document: Any, *, generated: tuple[str, ...] = ()) -> Any:
         """A JSON Schema or OpenAPI document without its prose and its generated names.
 
         A docstring (``description``), a title made from a function name (``summary``) and the id made from a handler's
         name (``operationId``) are documentation, so rewording or renaming one is not a contract change. Only a
         string-valued key is dropped: a property that is *called* ``description`` has a schema (an object) for its value
-        and stays.
+        and stays. ``generated`` names further keys to drop the same way, for a document whose library writes them.
         """
+        dropped = (*Snapshot.PROSE, *generated)
         if isinstance(document, dict):
             return {
-                key: Snapshot.schema(value)
+                key: Snapshot.schema(value, generated=generated)
                 for key, value in document.items()
-                if not (key in Snapshot.PROSE and isinstance(value, str))
+                if not (key in dropped and isinstance(value, str))
             }
         if isinstance(document, list):
-            return [Snapshot.schema(item) for item in document]
+            return [Snapshot.schema(item, generated=generated) for item in document]
         return document
 
     @staticmethod

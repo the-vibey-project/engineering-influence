@@ -1089,7 +1089,7 @@
         },
         {
           "choices": null,
-          "default": "1.0.4",
+          "default": "1.0.5",
           "dest": "release",
           "flags": [
             "--release"

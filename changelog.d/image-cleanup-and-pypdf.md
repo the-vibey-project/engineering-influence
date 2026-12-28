@@ -1,1 +1,0 @@
-Security: the slim image no longer ships pip and its outdated `setuptools` listing. The cleanup named the Python 3.13 folder, so it removed nothing after the base image moved to 3.14; it now asks Python where its library is. `pypdf` moves to 7.4.2, which fixes CVE-2026-150312.
