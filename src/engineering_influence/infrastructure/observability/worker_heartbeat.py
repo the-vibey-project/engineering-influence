@@ -6,7 +6,7 @@ import time
 from collections.abc import Callable
 from typing import Any
 
-from vibey_bootstrap.heartbeat import start_heartbeat
+from vibey.infrastructure.bootstrap.services.heartbeat import Heartbeat
 
 from engineering_influence.infrastructure.observability.interfaces.worker_heartbeat_interface import (
     WorkerHeartbeatInterface,
@@ -18,7 +18,7 @@ from engineering_influence.interfaces.metrics_interface import MetricsInterface
 class WorkerHeartbeat(WorkerHeartbeatInterface):
     """Log a heartbeat and alert when the worker stops making progress.
 
-    vibey_bootstrap's own watchdog words its alert for Azure Service Bus, raises an
+    vibey's own watchdog words its alert for Azure Service Bus, raises an
     ERROR that waits in an undrained digest, and never fires when no iteration was ever
     recorded. This one counts from start, so a worker that never begins is caught.
     """
@@ -79,7 +79,7 @@ class WorkerHeartbeat(WorkerHeartbeatInterface):
         self._stop.clear()
         self.record_progress()
         self._threads = [
-            start_heartbeat(
+            Heartbeat.start_heartbeat(
                 self._stop, interval_seconds=self._heartbeat_seconds, snapshot_fn=self._snapshot
             ),
             threading.Thread(target=self._watch, name="worker-watchdog", daemon=True),

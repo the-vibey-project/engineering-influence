@@ -4,7 +4,7 @@
 import time
 from collections.abc import Callable
 
-from vibey_bootstrap.auth.webhook import WebhookDedup
+from vibey.infrastructure.bootstrap.services.webhook_dedup import WebhookDedup
 
 from engineering_influence.contracts.security_verdict import SecurityVerdict
 from engineering_influence.interfaces.webhook_signer_interface import WebhookSignerInterface

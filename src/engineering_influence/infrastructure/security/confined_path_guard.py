@@ -3,7 +3,7 @@
 
 from pathlib import Path
 
-from vibey_bootstrap.path_safety import confine_to_root, sanitize_path_segment
+from vibey.infrastructure.bootstrap.services.path_safety import PathSafety
 
 from engineering_influence.errors.application_error import ApplicationError
 from engineering_influence.interfaces.path_guard_interface import PathGuardInterface
@@ -22,7 +22,7 @@ class ConfinedPathGuard(PathGuardInterface):
         if not candidate.is_absolute():
             candidate = root / candidate
         try:
-            return confine_to_root(candidate, allowed_root=root)
+            return PathSafety.confine_to_root(candidate, allowed_root=root)
         except ValueError as error:
             raise ApplicationError(
                 code="PATH_ESCAPE", message="path is outside the permitted directory"
@@ -30,4 +30,4 @@ class ConfinedPathGuard(PathGuardInterface):
 
     def segment(self, value: str) -> str:
         """Return one safe path component."""
-        return sanitize_path_segment(value)
+        return PathSafety.sanitize_path_segment(value)

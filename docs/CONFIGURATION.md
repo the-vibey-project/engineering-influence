@@ -80,7 +80,7 @@ the address it checked.
 ## Observability
 
 Wire these adapters in the process entry point. Nothing is global except what
-`vibey_bootstrap` itself keeps (counters, latency statistics, alert state).
+vibey's bootstrap library itself keeps (counters, latency statistics, alert state).
 
 | Concern | Use |
 |---|---|
@@ -116,7 +116,7 @@ A webhook that fails is retried on every dispatch and counted. After
 `webhook.dead_lettered` and raises an `error` alert. One bad event never blocks the
 events behind it.
 
-`vibey_bootstrap` sends only `CRITICAL` alerts at once, holds `ERROR` and `WARN`
+vibey's bootstrap library sends only `CRITICAL` alerts at once, holds `ERROR` and `WARN`
 in a digest that nothing here drains, and only records alerts when no recipients
 are configured. So `BootstrapAlertDispatcher` always writes the alert to the log
 first, at its own level. **Alert on those log lines** (`message` starting with

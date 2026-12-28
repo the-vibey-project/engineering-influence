@@ -157,10 +157,10 @@ def adr_index(root: Path) -> str:
 def theme_stylesheet() -> str:
     """The Vibey stylesheet from the locked ``vibey-engine`` package, or nothing when it is not installed."""
     try:
-        import vibey_gh
+        import vibey
     except ImportError:
         return ""
-    css = Path(vibey_gh.__file__).parent / "templates" / "release" / "vibey.css"
+    css = Path(vibey.__file__).parent / "infrastructure/gh/templates/release/vibey.css"
     return css.read_text(encoding="utf-8") if css.is_file() else ""
 
 

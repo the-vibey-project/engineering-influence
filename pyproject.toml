@@ -34,7 +34,7 @@ webhooks = ["httpx>=0.27,<1"]
 s3 = ["boto3>=1.35,<2"]
 tracing = ["opentelemetry-sdk>=1.30,<2", "opentelemetry-exporter-otlp-proto-http>=1.30,<2", "opentelemetry-instrumentation-fastapi>=0.50b0,<1"]
 runtime = [
-  "vibey-engine>=0.4,<0.5", "aio-pika>=9.5,<11", "sqlmodel>=0.0.22,<1",
+  "vibey-engine>=1.1,<1.2", "aio-pika>=9.5,<11", "sqlmodel>=0.0.22,<1",
   "alembic>=1.14,<2", "psycopg[binary]>=3.2,<4", "httpx>=0.27,<1",
 ]
 test = [
@@ -46,7 +46,7 @@ test = [
   "sqlmodel>=0.0.22,<1",
   "alembic>=1.14,<2",
   "aio-pika>=9.5,<11",
-  "vibey-engine>=0.4,<0.5",
+  "vibey-engine>=1.1,<1.2",
   "fastapi>=0.115,<1",
   "mcp>=2,<3",
   "httpx>=0.27,<1",

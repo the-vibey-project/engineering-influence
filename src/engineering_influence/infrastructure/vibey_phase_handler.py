@@ -21,8 +21,9 @@ class VibeyPhaseHandler(PhaseHandlerInterface):
 
     async def handle(self, job: Any) -> Any:
         """Run a job and return vibey's Success or Park outcome."""
-        dto_module = import_module("vibey.application.dto")
-        worker_module = import_module("vibey.application.worker")
+        gate_module = import_module("vibey.application.engine.contracts.human_gate_request")
+        park_module = import_module("vibey.application.engine.models.park")
+        success_module = import_module("vibey.application.engine.models.success")
 
         payload = dict(job.payload)
         gate = Gate(
@@ -37,7 +38,7 @@ class VibeyPhaseHandler(PhaseHandlerInterface):
             payload,
         )
         if next_run.state is PhaseState.AWAITING_GATE:
-            return worker_module.Park(dto_module.HumanGateRequest(gate.name, gate.rubric))
-        return worker_module.Success(
+            return park_module.Park(gate_module.HumanGateRequest(gate.name, gate.rubric))
+        return success_module.Success(
             {"artifact_id": artifact.artifact_id, "content": artifact.content}
         )

@@ -4,8 +4,8 @@ import logging
 from collections.abc import Iterator
 
 import pytest
-from vibey_bootstrap.alerts.dispatcher import drain_pending_alerts, reset_state
-from vibey_bootstrap.tracing.decorators import traced
+from vibey.infrastructure.bootstrap.services.decorators import Decorators
+from vibey.infrastructure.bootstrap.services.dispatcher import Dispatcher
 
 from engineering_influence.infrastructure.observability.bootstrap_alert_dispatcher import (
     BootstrapAlertDispatcher,
@@ -16,9 +16,9 @@ from engineering_influence.infrastructure.observability.bootstrap_metrics import
 @pytest.fixture
 def clean_alert_state(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.setenv("AZURE_BOOTSTRAP_ALLOW_RESET", "1")
-    reset_state()
+    Dispatcher.reset_state()
     yield
-    reset_state()
+    Dispatcher.reset_state()
 
 
 @pytest.mark.parametrize(
@@ -44,7 +44,7 @@ def test_alerts_are_forwarded_and_repeats_are_counted(clean_alert_state: None) -
     dispatcher.raise_alert("error", "dead letter", {}, "dl:1")
     dispatcher.raise_alert("error", "dead letter", {}, "dl:1")
 
-    pending = drain_pending_alerts()
+    pending = Dispatcher.drain_pending_alerts()
     assert [(r.subject, r.count) for r in pending] == [("dead letter", 2)]
 
 
@@ -68,7 +68,7 @@ def test_counters_accumulate() -> None:
 
 
 def test_latencies_report_numbers_for_traced_operations() -> None:
-    @traced(operation="test.latency.op")
+    @Decorators.traced(operation="test.latency.op")
     def work() -> int:
         return 1
 

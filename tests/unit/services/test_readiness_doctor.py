@@ -96,7 +96,7 @@ def test_it_is_a_readiness_doctor_and_a_ready_machine_passes_every_check() -> No
         ("sqlmodel", "runtime"),
         ("alembic", "runtime"),
         ("httpx", "runtime"),
-        ("vibey_bootstrap", "runtime"),
+        ("vibey", "runtime"),
         ("markdown_it", "publishing"),
         ("pypdf", "publishing"),
         ("pdfplumber", "publishing"),
