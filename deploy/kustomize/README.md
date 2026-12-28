@@ -1,12 +1,19 @@
 # Kustomize overlays
 
-`base/resources.yaml` is generated from the Helm chart's defaults by `render-base.sh`, so the two renders agree; a test
-fails if the committed base has drifted from the chart. `overlays/dev` and `overlays/prod` set the namespace, the
-replica counts and the image tag. Apply one with:
+Use these files to deploy with Kustomize instead of Helm.
+
+## Deploy
+
+1. Create a Secret named `ei-secrets` in the overlay's namespace. `docs/DEPLOYMENT.md` lists its keys.
+2. Set the overlay's `images` entry to the registry you use. The image it names now is a placeholder repository.
+3. Apply the overlay:
 
 ```bash
 kubectl apply -k deploy/kustomize/overlays/prod
 ```
 
-The base expects a Secret named `ei-secrets` with the keys listed in `docs/DEPLOYMENT.md`, in the overlay's namespace.
-The image is a placeholder repository; set the overlay's `images` entry to the registry you use.
+## What each part does
+
+- `overlays/dev` and `overlays/prod` set the namespace, the replica counts and the image tag.
+- `base/resources.yaml` is generated from the Helm chart's defaults by `render-base.sh`, so Kustomize and Helm agree. Do
+  not edit it by hand: a test fails if it has drifted from the chart.

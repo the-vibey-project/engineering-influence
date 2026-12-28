@@ -24,7 +24,7 @@ import sys
 from collections.abc import Callable, Mapping
 from pathlib import Path
 
-REPOSITORY = "adammatthewsteinberger/engineering-influence"
+REPOSITORY = "the-vibey-project/engineering-influence"
 GITHUB = f"https://github.com/{REPOSITORY}"
 
 # Pages that live outside docs/, and the address each has on the site.
