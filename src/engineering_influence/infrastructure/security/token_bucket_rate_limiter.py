@@ -3,7 +3,7 @@
 
 from collections import OrderedDict
 
-from vibey_bootstrap.ratelimit import TokenBucket
+from vibey.infrastructure.bootstrap.services.token_bucket import TokenBucket
 
 from engineering_influence.interfaces.rate_limiter_interface import RateLimiterInterface
 

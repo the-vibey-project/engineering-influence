@@ -3,7 +3,7 @@
 
 from typing import ClassVar
 
-from vibey_bootstrap.alerts.dispatcher import install_global_exception_hooks
+from vibey.infrastructure.bootstrap.services.dispatcher import Dispatcher
 
 from engineering_influence.infrastructure.observability.interfaces.process_crash_hooks_interface import (
     ProcessCrashHooksInterface,
@@ -11,7 +11,7 @@ from engineering_influence.infrastructure.observability.interfaces.process_crash
 
 
 class ProcessCrashHooks(ProcessCrashHooksInterface):
-    """Install vibey_bootstrap's crash hooks exactly once.
+    """Install vibey's crash hooks exactly once.
 
     The library chains onto whatever hook was there before, so installing twice would
     raise every crash alert twice.
@@ -23,6 +23,6 @@ class ProcessCrashHooks(ProcessCrashHooksInterface):
         """Return True when this call installed the hooks, False when they already were."""
         if ProcessCrashHooks._installed:
             return False
-        install_global_exception_hooks()
+        Dispatcher.install_global_exception_hooks()
         ProcessCrashHooks._installed = True
         return True

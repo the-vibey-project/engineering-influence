@@ -26,7 +26,7 @@ class ReadinessDoctor(ReadinessDoctorInterface):
 
     WHO = "install"
     EXTRAS: ClassVar[tuple[tuple[str, tuple[str, ...]], ...]] = (
-        ("runtime", ("sqlmodel", "alembic", "httpx", "vibey_bootstrap")),
+        ("runtime", ("sqlmodel", "alembic", "httpx", "vibey")),
         ("publishing", ("markdown_it", "pypdf", "pdfplumber", "defusedxml")),
     )
     TOOLS: ClassVar[tuple[tuple[str, str], ...]] = (

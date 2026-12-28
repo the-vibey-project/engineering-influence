@@ -4,7 +4,8 @@ import asyncio
 from types import SimpleNamespace
 from uuid import uuid4
 
-from vibey.application.worker import Park, Success
+from vibey.application.engine.models.park import Park
+from vibey.application.engine.models.success import Success
 
 from engineering_influence.infrastructure.vibey_phase_handler import VibeyPhaseHandler
 from engineering_influence.interfaces.gate_evaluator_interface import GateEvaluatorInterface

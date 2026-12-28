@@ -29,5 +29,5 @@ class VibeyHandlerRegistry(HandlerRegistryInterface):
 
     def build_dispatcher(self) -> Any:
         """Build vibey's dispatcher with the registered custom maps."""
-        dispatcher_module = import_module("vibey.application.job_dispatcher")
+        dispatcher_module = import_module("vibey.application.engine.services.job_dispatcher")
         return dispatcher_module.JobDispatcher(dict(self._handlers), dict(self._factories))

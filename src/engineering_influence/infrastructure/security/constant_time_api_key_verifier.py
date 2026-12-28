@@ -3,7 +3,7 @@
 
 from collections.abc import Iterable
 
-from vibey_bootstrap.security import compare_secrets
+from vibey.infrastructure.bootstrap.services.security import Security
 
 from engineering_influence.interfaces.api_key_verifier_interface import ApiKeyVerifierInterface
 from engineering_influence.interfaces.secret_provider_interface import SecretProviderInterface
@@ -14,7 +14,7 @@ MINIMUM_KEY_LENGTH = 24
 class ConstantTimeApiKeyVerifier(ApiKeyVerifierInterface):
     """Accept only keys from an explicit, non-empty, strong set.
 
-    vibey_bootstrap's own ``verify_api_key_header`` passes every request when its
+    vibey's own ``verify_api_key_header`` passes every request when its
     variable is unset. This adapter reuses only its constant-time comparison so an
     absent configuration can never open the API.
     """
@@ -41,5 +41,5 @@ class ConstantTimeApiKeyVerifier(ApiKeyVerifierInterface):
             return False
         matched = False
         for key in self._keys:
-            matched = compare_secrets(presented, key) or matched
+            matched = Security.compare_secrets(presented, key) or matched
         return matched

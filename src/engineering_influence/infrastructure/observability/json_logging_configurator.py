@@ -5,10 +5,10 @@ import logging
 import sys
 from typing import TextIO
 
-from vibey_bootstrap.logging.correlation import CorrelationFilter
-from vibey_bootstrap.logging.jsonformatter import JsonLogFormatter
-from vibey_bootstrap.logging.masking import register_secret_keys
-from vibey_bootstrap.logging.noise import silence_noisy_loggers
+from vibey.infrastructure.bootstrap.services.correlation_filter import CorrelationFilter
+from vibey.infrastructure.bootstrap.services.json_log_formatter import JsonLogFormatter
+from vibey.infrastructure.bootstrap.services.masking import Masking
+from vibey.infrastructure.bootstrap.services.noise import Noise
 
 from engineering_influence.infrastructure.observability.interfaces.json_logging_configurator_interface import (
     JsonLoggingConfiguratorInterface,
@@ -42,6 +42,6 @@ class JsonLoggingConfigurator(JsonLoggingConfiguratorInterface):
         setattr(handler, _MARKER, True)
         root.addHandler(handler)
         root.setLevel(self._level)
-        register_secret_keys(*_SECRET_FIELDS)
+        Masking.register_secret_keys(*_SECRET_FIELDS)
         # The request middleware logs each request once; uvicorn's access log would repeat it.
-        silence_noisy_loggers("uvicorn.access")
+        Noise.silence_noisy_loggers("uvicorn.access")
