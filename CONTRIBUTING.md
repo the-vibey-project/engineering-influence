@@ -49,7 +49,7 @@ You need Python 3.12, 3.13 or 3.14 (what `pyproject.toml` allows and CI tests), 
 Docker for the smoke test.
 
 ```bash
-git clone https://github.com/adammatthewsteinberger/engineering-influence
+git clone https://github.com/the-vibey-project/engineering-influence
 cd engineering-influence
 uv sync --extra test --extra runtime --extra dev --extra publishing
 uv run vibey-gh install        # hooks: commit-msg adds the Made-With trailer and puts `chore: ` before a subject

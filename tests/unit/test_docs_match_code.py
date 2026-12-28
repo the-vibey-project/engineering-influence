@@ -84,7 +84,7 @@ def test_every_tool_the_mcp_server_offers_is_in_the_interactions_reference() -> 
 
 # ------------------------------------------------------------------------------ the page pattern (docs/STYLE.md)
 INSTALL = "curl -fsSL https://raw.githubusercontent.com/adammatthewsteinberger/engineering-influence/main/install.sh | sh"
-BLOB = "https://github.com/adammatthewsteinberger/engineering-influence/"
+BLOB = "https://github.com/the-vibey-project/engineering-influence/"
 LAYERED = (
     "README.md",
     "docs/GETTING_STARTED.md",

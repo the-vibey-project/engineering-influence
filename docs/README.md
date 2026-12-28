@@ -1,7 +1,11 @@
 # Documentation index
 
-Each page, by who reads it. Owner is the maintainer for every page. Last verified is the date of the page's last commit,
-which is when it was last checked against the code. Records of decisions are in [adr/](adr/), and research notes are in [research/](research/).
+Find your page by who you are: an author making a book, an operator running it, a developer changing the code, or an
+integrator connecting another program.
+
+- **Owner** is the maintainer for every page.
+- **Last verified** is the date of the page's last commit, which is when it was last checked against the code.
+- Records of decisions are in [adr/](adr/), and research notes are in [research/](research/).
 
 | Audience | Page | Owner | Last verified |
 |---|---|---|---|

@@ -3,7 +3,7 @@
 **BLUF:** These documents are also published as a website, from the same Markdown, so there is one copy to keep
 true. `scripts/build_docs_site.py` assembles the pages, ProperDocs builds them, and the build fails on any link that
 goes nowhere. It publishes only when you turn it on: set the repository variable `PUBLISH_DOCS` to `true` and switch
-GitHub Pages to "GitHub Actions". The site is live at `https://adammatthewsteinberger.github.io/engineering-influence/`,
+GitHub Pages to "GitHub Actions". The site is live at `https://the-vibey-project.github.io/engineering-influence/`,
 and it has no analytics and no tracking.
 
 ## One source, two readers
@@ -65,7 +65,7 @@ the site builds with no Vibey stylesheet and says so.
 1. In the repository settings, open **Pages** and set the source to **GitHub Actions**.
 2. Set the repository variable `PUBLISH_DOCS` to `true`.
 3. Merge to `develop`, or run the **Docs** workflow by hand. The site appears at
-   `https://adammatthewsteinberger.github.io/engineering-influence/`.
+   `https://the-vibey-project.github.io/engineering-influence/`.
 
 The `github-pages` environment may carry required reviewers, as the upload environments do.
 

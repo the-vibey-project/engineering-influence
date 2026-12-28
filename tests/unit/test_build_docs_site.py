@@ -215,7 +215,7 @@ def test_the_build_writes_every_page_the_index_the_root_files_and_the_stylesheet
     assert (out / "llms.txt").read_text() == "# llms\n" and not (out / "llms-full.txt").exists()
     assert (out / "stylesheets" / "site.css").read_text() == "a { color: red; }\n"
     assert (
-        "Sitemap: https://adammatthewsteinberger.github.io/engineering-influence/sitemap.xml"
+        "Sitemap: https://the-vibey-project.github.io/engineering-influence/sitemap.xml"
         in ((out / "robots.txt").read_text())
     )
 
@@ -319,7 +319,7 @@ def test_the_site_config_names_what_the_scripts_and_the_workflow_expect() -> Non
     config = yaml.safe_load((ROOT / "properdocs.yml").read_text(encoding="utf-8"))
 
     assert config["docs_dir"] == ".site-src"
-    assert config["site_url"] == "https://adammatthewsteinberger.github.io/engineering-influence/"
+    assert config["site_url"] == "https://the-vibey-project.github.io/engineering-influence/"
     assert config["repo_url"] == GITHUB
     assert config["extra_css"] == ["stylesheets/vibey.css", "stylesheets/site.css"]
     assert set(config["validation"].values()) == {"warn"}
@@ -355,7 +355,7 @@ def test_the_stylesheet_keeps_tables_readable_on_the_dark_theme() -> None:
 
 
 def test_the_site_is_published_at_the_address_the_documents_name(tmp_path: Path) -> None:
-    address = "https://adammatthewsteinberger.github.io/engineering-influence/"
+    address = "https://the-vibey-project.github.io/engineering-influence/"
     config = yaml.safe_load((ROOT / "properdocs.yml").read_text(encoding="utf-8"))
 
     assert config["site_url"] == address

@@ -73,7 +73,7 @@ against stand-in tools. On Linux it prints how to set Ollama's context size and 
 without Homebrew it stops and tells you to install Homebrew. It installs from `main`, which gets the script with
 the next release.
 
-By hand instead: `uv tool install "engineering-influence[runtime,publishing,mcp] @ git+https://github.com/adammatthewsteinberger/engineering-influence"`,
+By hand instead: `uv tool install "engineering-influence[runtime,publishing,mcp] @ git+https://github.com/the-vibey-project/engineering-influence"`,
 then the tools in [WORKER_IMAGE.md](WORKER_IMAGE.md) and the model in [LOCAL_MODEL.md](LOCAL_MODEL.md).
 
 ## 2. Check the machine
@@ -174,7 +174,7 @@ programs: a REST API, a queue, a worker, the SDK, the MCP server and webhooks. Y
 repository, Docker with compose, [`uv`](https://docs.astral.sh/uv/) and `python3`.
 
 ```bash
-git clone https://github.com/adammatthewsteinberger/engineering-influence
+git clone https://github.com/the-vibey-project/engineering-influence
 cd engineering-influence
 sh examples/up.sh
 set -a; . examples/.env; set +a
@@ -214,7 +214,7 @@ Stop with `sh examples/down.sh` (keep the data) or `sh examples/down.sh --volume
 ## Work on the code
 
 ```bash
-git clone https://github.com/adammatthewsteinberger/engineering-influence
+git clone https://github.com/the-vibey-project/engineering-influence
 cd engineering-influence
 uv sync --extra test --extra runtime --extra api --extra dev --extra publishing
 uv run ei --version        # engineering-influence 1.0.4
