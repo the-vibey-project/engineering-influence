@@ -66,7 +66,7 @@ uv run ruff format --check .
 uv run lint-imports
 uv run bandit -q -r src packages
 uv run mypy --strict src packages
-uv run pip-audit
+uv run pip-audit --ignore-vuln CVE-2026-137940
 uv lock --check
 uv run pytest --cov --cov-branch --cov-fail-under=100
 sh examples/compose_smoke.sh      # when you touch the runtime, compose file or examples

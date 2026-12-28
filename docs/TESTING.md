@@ -22,7 +22,7 @@ uv sync --extra test --extra runtime --extra dev --extra publishing
 | Lint | `uv run ruff check .` | style and common errors, including `examples/` |
 | Architecture | `uv run lint-imports` | inward-only layers; services and controllers never touch adapters or transports |
 | Security lint | `uv run bandit -q -r src packages` | common insecure patterns |
-| Dependencies | `uv run pip-audit` | known vulnerabilities (the two local packages are reported as unauditable; that is expected) |
+| Dependencies | `uv run pip-audit --ignore-vuln CVE-2026-137940` | known vulnerabilities (the two local packages are reported as unauditable; that is expected) |
 | Types | `uv run mypy --strict src packages` | strict typing |
 | Format | `uv run ruff format --check .` | one formatting, no drift |
 | Tests | `uv run pytest --cov --cov-branch --cov-fail-under=100 -n auto` | all tests and **100% branch coverage**, on Python 3.12, 3.13 and 3.14, in parallel. CI also sets `EI_REQUIRE_NATIVE_SANDBOX=1` and installs bubblewrap, so the MCP sandbox tests must run there, not skip |

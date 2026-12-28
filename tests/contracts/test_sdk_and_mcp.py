@@ -87,8 +87,10 @@ def test_the_mcp_tools_and_their_arguments_are_frozen() -> None:
         RunController(ReadRun(repo, InMemoryArtifactStore())),
         allow_spend=True,
     ).build()
+    # mcp up to 2.3 writes a display title from each argument's name and 2.4 writes none. The names, types and
+    # required arguments are the contract, so the same snapshot holds for every version the package allows.
     tools = {
-        name: Snapshot.schema(tool.parameters)
+        name: Snapshot.schema(tool.parameters, generated=("title",))
         for name, tool in sorted(server._tool_manager._tools.items())
     }
     Snapshot("mcp_tools").check(tools)

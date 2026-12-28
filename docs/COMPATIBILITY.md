@@ -52,6 +52,7 @@ never guessed at. A new major version runs beside the old one for at least one m
 
 The snapshots leave out prose: a docstring, a help line and a name generated from a function (an OpenAPI `summary` or
 `operationId`) are documentation, so rewording them is not a change to the contract.
+The MCP snapshot also leaves out the display titles that some versions of the `mcp` library make from argument names.
 
 ## What counts as compatible
 
