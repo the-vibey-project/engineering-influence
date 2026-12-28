@@ -62,7 +62,9 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run lint-imports
       - run: uv run bandit -q -r src packages
-      - run: uv run pip-audit
+      # CVE-2026-137940 (Pillow) has no fixed release yet. It crashes a program that divides with ImageMath,
+      # which nothing here uses. Remove the exception once Pillow ships a fix.
+      - run: uv run pip-audit --ignore-vuln CVE-2026-137940
       - run: uv run mypy --strict src packages
       # Linux runs each locked MCP server under bubblewrap (see docs/TOOL_LOCK.md). Ubuntu 24.04 restricts the
       # unprivileged user namespaces bubblewrap needs, so this ephemeral runner allows them.

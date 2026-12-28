@@ -31,7 +31,7 @@ serve an unattended run that ends in a verified package, and docs must stay hone
 ```bash
 uv sync --extra test --extra runtime --extra dev --extra publishing
 uv run ruff check . && uv run ruff format --check . && uv run lint-imports
-uv run bandit -q -r src packages && uv run pip-audit && uv lock --check
+uv run bandit -q -r src packages && uv run pip-audit --ignore-vuln CVE-2026-137940 && uv lock --check
 uv run mypy --strict src packages
 uv run pytest --cov --cov-branch --cov-fail-under=100
 sh examples/compose_smoke.sh     # if you changed the runtime, compose file or an example

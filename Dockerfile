@@ -70,10 +70,11 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 # The app runs from /app/.venv, so the base image's bundled pip and setuptools are not needed here. Removing them also
 # removes the copies of urllib3 and msgpack that pip vendors, which the scanner reports for the base image.
-RUN rm -rf /usr/local/lib/python3.13/ensurepip \
- && rm -rf /usr/local/lib/python3.13/site-packages/pip /usr/local/lib/python3.13/site-packages/pip-*.dist-info \
- && rm -rf /usr/local/lib/python3.13/site-packages/setuptools /usr/local/lib/python3.13/site-packages/setuptools-*.dist-info \
- && rm -f /usr/local/bin/pip /usr/local/bin/pip3 /usr/local/bin/pip3.13
+# Python says where its library is: a path naming the version removed nothing after the base image moved to 3.14.
+RUN lib="$(python -c 'import sysconfig; print(sysconfig.get_path("stdlib"))')" \
+ && rm -rf "$lib"/ensurepip "$lib"/site-packages/pip "$lib"/site-packages/pip-*.dist-info \
+      "$lib"/site-packages/setuptools "$lib"/site-packages/setuptools-*.dist-info \
+ && rm -f /usr/local/bin/pip*
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 COPY --from=build /app/.venv /app/.venv
 ENV PATH="/app/.venv/bin:${PATH}" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
